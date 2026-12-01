@@ -24,28 +24,61 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        cargarUsuarioVendedor();
+        cargarUsuariosIniciales();
         cargarCategorias();
         cargarProductos();
     }
 
-    private void cargarUsuarioVendedor() {
-        String correoAdmin = "admin@duoc.cl";
-        if (!usuarioRepo.existsByCorreoIgnoreCase(correoAdmin)) {
-            Usuario vendedor = Usuario.builder()
+    private void cargarUsuariosIniciales() {
+        // 1. Perfil Administrador (Dueño)
+        if (!usuarioRepo.existsByCorreoIgnoreCase("admin@duoc.cl")) {
+            usuarioRepo.save(Usuario.builder()
                     .run("11111111-1")
                     .nombre("Administrador")
                     .apellidos("Tienda Mudra")
-                    .correo(correoAdmin)
+                    .correo("admin@duoc.cl")
                     .fechaNacimiento("1995-05-15")
                     .rol("Administrador")
                     .region("Metropolitana de Santiago")
                     .comuna("Santiago")
                     .direccion("Av. Vicuña Mackenna 4917")
                     .contrasena(passwordEncoder.encode("Admin1234"))
-                    .build();
-            usuarioRepo.save(vendedor);
-            System.out.println(">>> Perfil Vendedor/Administrador creado: admin@mudra.cl / Admin1234");
+                    .build());
+            System.out.println(">>> Perfil Administrador creado: admin@duoc.cl / Admin1234");
+        }
+
+        // 2. Perfil Vendedor (Gestión de productos)
+        if (!usuarioRepo.existsByCorreoIgnoreCase("vendedor@duoc.cl")) {
+            usuarioRepo.save(Usuario.builder()
+                    .run("22222222-2")
+                    .nombre("Vendedor")
+                    .apellidos("Tienda Mudra")
+                    .correo("vendedor@duoc.cl")
+                    .fechaNacimiento("1998-08-20")
+                    .rol("Vendedor")
+                    .region("Metropolitana de Santiago")
+                    .comuna("Providencia")
+                    .direccion("Av. Providencia 1234")
+                    .contrasena(passwordEncoder.encode("Vendedor12"))
+                    .build());
+            System.out.println(">>> Perfil Vendedor creado: vendedor@duoc.cl / Vendedor12");
+        }
+
+        // 3. Perfil Cliente de demostración (Adicional al registro público)
+        if (!usuarioRepo.existsByCorreoIgnoreCase("cliente@duoc.cl")) {
+            usuarioRepo.save(Usuario.builder()
+                    .run("33333333-3")
+                    .nombre("Cliente")
+                    .apellidos("Prueba Duoc")
+                    .correo("cliente@duoc.cl")
+                    .fechaNacimiento("2000-03-10")
+                    .rol("Cliente")
+                    .region("Metropolitana de Santiago")
+                    .comuna("La Florida")
+                    .direccion("Av. La Florida 5678")
+                    .contrasena(passwordEncoder.encode("Cliente123"))
+                    .build());
+            System.out.println(">>> Perfil Cliente creado: cliente@duoc.cl / Cliente123");
         }
     }
 
